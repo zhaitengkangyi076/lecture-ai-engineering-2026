@@ -148,10 +148,13 @@ def make_quiz(lecture: int) -> str:
         for item in glossary
         if item["lecture"] == lecture
     ]
+    if not (1  <= lecture <= 13):
+        raise ValueError("全13回です。1～13で指定して下さい。")
+
 
     if not candidates:
         return json.dumps(
-            {"error": f"第 {lecture} 回の用語が見つかりません"},
+            {"error": f"第 {lecture} 回の用語が見つかりません。（全13回です）"},
             ensure_ascii=False
         )
 
